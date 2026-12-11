@@ -34,6 +34,7 @@ interface PermissionPromptOptions {
     theme: Theme;
     keybindings: KeybindingsManager;
     done: (allowed: boolean) => void;
+    onToggleToolsExpanded: () => void;
 }
 
 class PermissionPrompt implements Component {
@@ -45,6 +46,7 @@ class PermissionPrompt implements Component {
     private readonly theme: Theme;
     private readonly keybindings: KeybindingsManager;
     private readonly done: (allowed: boolean) => void;
+    private readonly onToggleToolsExpanded: () => void;
 
     private selectedIndex = 0; // default to "No" (safer)
     private scrollTop = 0;
@@ -59,6 +61,7 @@ class PermissionPrompt implements Component {
         this.theme = options.theme;
         this.keybindings = options.keybindings;
         this.done = options.done;
+        this.onToggleToolsExpanded = options.onToggleToolsExpanded;
     }
 
     invalidate(): void {
@@ -136,6 +139,13 @@ class PermissionPrompt implements Component {
 
     handleInput(data: string): void {
         const kb = this.keybindings;
+
+        // Let global app shortcuts such as expand-tool-output work while the prompt is open.
+        if (kb.matches(data, "app.tools.expand")) {
+            this.onToggleToolsExpanded();
+            this.tui.requestRender();
+            return;
+        }
 
         if (data === "y" || data === "Y") {
             this.finish(true);
@@ -230,7 +240,8 @@ class PermissionPrompt implements Component {
         const down = this.keys("tui.select.down");
         const confirm = this.keys("tui.select.confirm");
         const cancel = this.keys("tui.select.cancel");
-        return `  ${up}/${down} choose · ${confirm} confirm · ${cancel} deny · y/n`;
+        const expand = this.keys("app.tools.expand");
+        return `  ${up}/${down} choose · ${confirm} confirm · ${cancel} deny · ${expand} expand · y/n`;
     }
 
     private keys(binding: Keybinding): string {
@@ -325,6 +336,11 @@ export default function (pi: ExtensionAPI) {
                             theme,
                             keybindings,
                             done,
+                            onToggleToolsExpanded: () => {
+                                ctx.ui.setToolsExpanded(
+                                    !ctx.ui.getToolsExpanded(),
+                                );
+                            },
                         }),
                     {
                         blocked: { kind: "permission", message: request.title },

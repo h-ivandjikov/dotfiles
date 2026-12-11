@@ -1,2 +1,5 @@
 auth*
 sessions/
+bin/
+install/
+models-store.json
