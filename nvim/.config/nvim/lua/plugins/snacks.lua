@@ -5,7 +5,7 @@ return {
 	---@type snacks.Config
 	opts = {
 		animate = { enabled = true },
-		bigfile = { enabled = true },
+		bigfile = { enabled = true, line_length = 10000 },
 		-- dashboard = { enabled = true },
 		explorer = { enabled = true },
 		indent = { enabled = true },

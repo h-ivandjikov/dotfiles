@@ -44,6 +44,16 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+-- Used for reloading file on return from suspend via "fg"
+vim.api.nvim_create_autocmd({ "VimResume", "FocusGained" }, {
+	group = vim.api.nvim_create_augroup("AutoChecktime", { clear = true }),
+	callback = function()
+		if vim.fn.mode() ~= "c" then
+			vim.cmd("checktime")
+		end
+	end,
+})
+
 -- open config
 map("n", "<leader>fc", function()
 	require("oil").open(vim.fn.stdpath("config"))

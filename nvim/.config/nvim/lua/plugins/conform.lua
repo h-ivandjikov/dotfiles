@@ -3,7 +3,7 @@ return {
 	opts = {
 		formatters_by_ft = {
 			lua = { "stylua" },
-			python = { "ruff" },
+			python = { "ruff_format" },
 			typescript = { "biome", "prettierd", stop_after_first = true },
 			javascript = { "biome", "prettierd", stop_after_first = true },
 			json = { "biome", "jq", stop_after_first = true },

@@ -32,4 +32,5 @@ set.showmode = false
 set.signcolumn = "yes"
 set.cmdheight = 0
 set.showtabline = 0 -- never show the top tabline, we already have filenames from lualine
+set.autowrite = true -- automatically writes the file when u either exit, suspend, switch tmux panes and so on..
 require("vim._core.ui2").enable({})
