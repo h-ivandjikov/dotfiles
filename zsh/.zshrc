@@ -1,3 +1,7 @@
+# Homebrew first: /etc/paths puts /opt/homebrew/bin last, so `#!/usr/bin/env bash`
+# would pick macOS's bash 3.2 instead of the Homebrew bash 5.x.
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+
 # Load autocompletions
 autoload -Uz compinit
 compinit -u
